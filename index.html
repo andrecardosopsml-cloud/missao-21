@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="OPEN WORLD — MISSÃO 21: recurso educativo gamificado sobre literacia digital, financeira e sustentabilidade. Versão final.">
+<title>OPEN WORLD — MISSÃO 21</title>
+<style>
+:root{--bg:#08111f;--panel:#101e31;--panel2:#172941;--text:#eef5ff;--muted:#a9bad0;--cyan:#54d6e8;--green:#73e0a1;--gold:#ffd166;--pink:#ff7895;--line:#29415e}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 20% 0%,#183653 0,#08111f 45%,#050a12 100%);color:var(--text);font-family:Inter,Segoe UI,Arial,sans-serif;line-height:1.5}
+button{font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+footer a{color:var(--cyan)}.license{display:inline-block;margin-top:6px;color:var(--muted)}
+.wrap{max-width:1180px;margin:auto;padding:22px}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;border-bottom:1px solid var(--line);padding:10px 0 18px}
+.brand{font-weight:900;letter-spacing:2px;font-size:1.15rem}.brand span{color:var(--cyan)}.topstats{display:flex;gap:10px;flex-wrap:wrap}.pill{background:#12243a;border:1px solid var(--line);padding:7px 12px;border-radius:999px;font-size:.88rem}
+.hero{padding:42px 0 26px;display:grid;grid-template-columns:1.4fr .8fr;gap:24px;align-items:center}.eyebrow{color:var(--cyan);font-weight:800;letter-spacing:2px;font-size:.8rem}.hero h1{font-size:clamp(2.4rem,6vw,4.8rem);line-height:.98;margin:12px 0}.hero h1 em{font-style:normal;color:var(--cyan)}.hero p{color:var(--muted);max-width:680px}.hero-card,.panel{background:linear-gradient(145deg,#142941,#0d1a2b);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 18px 50px #0005}.hero-card strong{display:block;color:var(--gold);font-size:1.05rem;margin-bottom:8px}.btn{border:0;border-radius:12px;padding:12px 18px;font-weight:800;background:var(--cyan);color:#06121e}.btn.secondary{background:#223b58;color:var(--text);border:1px solid #385674}.btn:disabled{opacity:.45;cursor:not-allowed}.section-title{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:26px 0 14px}.section-title h2{margin:0;font-size:1.45rem}.section-title p{margin:0;color:var(--muted);font-size:.9rem}
+.map{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.zone{min-height:230px;border-radius:18px;padding:20px;border:1px solid var(--line);position:relative;overflow:hidden;background:linear-gradient(145deg,#16344b,#102035)}.zone:after{content:"";position:absolute;width:170px;height:170px;border:1px solid #ffffff15;border-radius:50%;right:-45px;bottom:-75px;box-shadow:0 0 0 18px #ffffff08,0 0 0 38px #ffffff05}.zone.digital{background:linear-gradient(145deg,#123b58,#102035)}.zone.finance{background:linear-gradient(145deg,#49391c,#1c2633)}.zone.eco{background:linear-gradient(145deg,#174a3b,#102035)}.zone .icon{font-size:2rem}.zone h3{margin:10px 0 4px}.zone p{color:var(--muted);font-size:.9rem;max-width:90%}.zone small{color:var(--gold);font-weight:800}.mission-list{display:grid;gap:9px;margin-top:16px;position:relative;z-index:1}.mission-btn{display:flex;justify-content:space-between;gap:10px;align-items:center;text-align:left;background:#071321aa;border:1px solid #ffffff20;color:var(--text);padding:10px 12px;border-radius:11px}.mission-btn:hover{border-color:var(--cyan)}.mission-btn.done{border-color:var(--green)}.mission-btn span:last-child{font-size:.8rem;color:var(--muted)}
+.progress-wrap{height:9px;background:#253950;border-radius:20px;overflow:hidden;margin:12px 0}.progress{height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--green));transition:width .3s}
+#screen{margin-top:24px}.hidden{display:none!important}.mission-head{display:flex;justify-content:space-between;gap:15px;align-items:start}.mission-head h2{margin:4px 0}.tag{color:var(--cyan);font-size:.78rem;font-weight:900;letter-spacing:1.5px}.story{background:#0b1929;border-left:3px solid var(--gold);padding:14px 16px;border-radius:0 12px 12px 0;color:#dce8f6;margin:18px 0}.question{font-size:1.15rem;font-weight:800;margin:20px 0 12px}.options{display:grid;gap:9px}.option{width:100%;text-align:left;background:#152941;color:var(--text);border:1px solid #314b69;padding:13px 15px;border-radius:12px}.option:hover:not(:disabled){border-color:var(--cyan);background:#1b3552}.option:disabled{cursor:default;opacity:1}.option.correct{border-color:var(--green);background:#123d32}.option.wrong{border-color:var(--pink);background:#482536}.feedback{margin-top:12px;padding:12px 14px;border-radius:12px;background:#0a1726;color:var(--muted);border:1px solid var(--line)}.feedback.good{border-color:#3b966d;color:#c7f5d9}.feedback.bad{border-color:#a44c67;color:#ffd2dc}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.result-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}.result{background:#0a1726;border:1px solid var(--line);padding:16px;border-radius:14px}.result b{font-size:1.5rem;display:block;color:var(--gold)}.badge{display:inline-block;padding:7px 11px;border:1px solid #947b36;color:var(--gold);border-radius:999px;margin:4px;font-size:.85rem}.final-score{text-align:center;padding:30px}.final-score .big{font-size:4rem;font-weight:900;color:var(--gold);line-height:1.1}.note{font-size:.88rem;color:var(--muted)}footer{margin:34px 0 10px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:.82rem}
+
+.player-panel{display:grid;grid-template-columns:1.1fr 1fr;gap:16px;margin-top:18px}
+.player-card,.inventory-card{background:linear-gradient(145deg,#132840,#0b1727);border:1px solid var(--line);border-radius:18px;padding:20px}
+.player-top{display:flex;align-items:center;gap:14px}.avatar{width:58px;height:58px;border-radius:16px;background:linear-gradient(145deg,#54d6e8,#246b8a);display:grid;place-items:center;font-size:1.8rem;box-shadow:0 8px 24px #0005}
+.player-card h3,.inventory-card h3{margin:0 0 4px}.player-card p,.inventory-card p{color:var(--muted);margin:0;font-size:.88rem}
+.statline{display:flex;justify-content:space-between;margin-top:18px;color:var(--muted);font-size:.88rem}
+.inventory{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.empty-badge{border:1px dashed #49617d;color:#8396ad;padding:8px 10px;border-radius:10px;font-size:.82rem}
+.map-tip{margin-top:14px;background:#0a1726;border:1px solid var(--line);border-radius:13px;padding:13px 15px;color:var(--muted);font-size:.88rem}
+.zone small{position:relative;z-index:1}.zone h3,.zone p,.zone .icon{position:relative;z-index:1}
+.zone .mission-list{max-width:100%}.mission-btn{font-size:.88rem}
+@media(max-width:780px){.player-panel{grid-template-columns:1fr}.world-map-heading{align-items:flex-start;flex-direction:column}.map-coordinate{font-size:.65rem}.mission-briefing{padding:14px}.world-map{padding:14px}}
+
+@media(max-width:780px){.hero{grid-template-columns:1fr;padding-top:26px}.map{grid-template-columns:1fr}.zone{min-height:190px}.result-grid{grid-template-columns:1fr}.topstats{justify-content:flex-end}header{align-items:flex-start}.wrap{padding:14px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+ <div class="brand">OPEN <span>WORLD</span> // MISSÃO 21</div>
+ <div class="topstats"><div class="pill">⭐ Nível <b id="level">1</b></div><div class="pill">⚡ XP <b id="xp">0</b></div><div class="pill">🪙 Créditos <b id="credits">0</b></div></div>
+</header>
+<section id="home">
+ <div class="hero">
+  <div><div class="eyebrow">UNIDADE 21 · PROGRAMA DE RECUPERAÇÃO DE COMPETÊNCIAS</div>
+   <h1>O FUTURO<br>ESTÁ NAS <em>TUAS MÃOS.</em></h1>
+   <p>O mundo enfrenta três crises interligadas: desinformação, fragilidade financeira e pressão ambiental. Explora os territórios, cumpre missões e recupera competências essenciais para construir um futuro melhor.</p>
+   <button class="btn" onclick="document.getElementById('mapTitle').scrollIntoView({behavior:'smooth'})">ENTRAR NO MUNDO ↓</button>
+  </div>
+  <div class="hero-card"><strong>📡 MENSAGEM DA UNIDADE 21</strong>
+   <p>Agente, precisamos da tua ajuda. Três territórios aguardam intervenção. Podes escolher por onde começar, mas terás de concluir todas as missões para desbloquear o Projeto 21.</p>
+   <div class="note">Não há limite de tempo. Aprende com o feedback, tenta novamente e avança ao teu ritmo.</div>
+  </div>
+ </div>
+ <div class="section-title" id="mapTitle"><div><h2>Mapa do mundo</h2><p>Escolhe um território e inicia uma missão.</p></div><div class="note" id="completedCount">0 / 6 missões concluídas</div></div>
+ <div class="progress-wrap"><div class="progress" id="mainProgress"></div></div>
+ <section class="world-map panel" aria-label="Mapa ilustrado dos três territórios">
+  <div class="world-map-heading"><div><div class="tag">MAPA DE OPERAÇÕES · 2045</div><h3>Três territórios. Uma missão.</h3></div><span class="map-coordinate">UNIDADE 21 // REDE ATIVA</span></div>
+  <svg viewBox="0 0 900 300" role="img" aria-label="Mapa estilizado com a Cidade Digital, o Bairro Financeiro e o Mundo Ecológico ligados por rotas de exploração">
+   <defs>
+    <linearGradient id="sea" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#102c43"/><stop offset="1" stop-color="#091725"/></linearGradient>
+    <linearGradient id="digitalLand" x1="0" x2="1"><stop stop-color="#176184"/><stop offset="1" stop-color="#153b60"/></linearGradient>
+    <linearGradient id="financeLand" x1="0" x2="1"><stop stop-color="#8b6730"/><stop offset="1" stop-color="#4c432c"/></linearGradient>
+    <linearGradient id="ecoLand" x1="0" x2="1"><stop stop-color="#287d5b"/><stop offset="1" stop-color="#174b43"/></linearGradient>
+   </defs>
+   <rect x="2" y="2" width="896" height="296" rx="18" fill="url(#sea)" stroke="#29415e"/>
+   <path d="M0 80 Q120 25 230 75 T460 70 T700 90 T920 50 M0 235 Q130 190 260 230 T520 215 T760 235 T920 205" fill="none" stroke="#4b7891" stroke-opacity=".22" stroke-width="2"/>
+   <path d="M30 170 C150 35 260 45 345 150 S540 265 620 145 S780 40 870 145" fill="none" stroke="#54d6e8" stroke-opacity=".7" stroke-width="3" stroke-dasharray="7 9"/>
+   <path d="M60 105 Q100 45 210 70 L260 130 Q240 205 135 218 L55 170Z" fill="url(#digitalLand)" stroke="#54d6e8" stroke-width="2"/>
+   <path d="M350 55 Q450 25 535 75 L565 155 Q520 220 410 205 L340 140Z" fill="url(#financeLand)" stroke="#ffd166" stroke-width="2"/>
+   <path d="M655 95 Q735 35 835 85 L865 165 Q820 240 715 220 L650 165Z" fill="url(#ecoLand)" stroke="#73e0a1" stroke-width="2"/>
+   <g fill="#eaf6ff" text-anchor="middle" font-family="Arial,sans-serif">
+    <text x="155" y="112" font-size="29">🛰️</text><text x="155" y="145" font-size="15" font-weight="700">CIDADE DIGITAL</text><text x="155" y="166" font-size="11" opacity=".8">SINAL DE ALERTA</text>
+    <text x="452" y="105" font-size="29">🏙️</text><text x="452" y="139" font-size="15" font-weight="700">BAIRRO FINANCEIRO</text><text x="452" y="160" font-size="11" opacity=".8">CENTRO DE RECURSOS</text>
+    <text x="760" y="130" font-size="29">🌿</text><text x="760" y="164" font-size="15" font-weight="700">MUNDO ECOLÓGICO</text><text x="760" y="185" font-size="11" opacity=".8">ZONA DE REGENERAÇÃO</text>
+   </g>
+   <g fill="#ffd166"><circle cx="155" cy="190" r="4"/><circle cx="452" cy="184" r="4"/><circle cx="760" cy="205" r="4"/></g>
+   <g fill="#a9bad0" font-family="Arial,sans-serif" font-size="10"><text x="20" y="282">N 21° · SETOR A</text><text x="780" y="282">REDE 2045 · ONLINE</text></g>
+  </svg>
+  <p class="map-caption">As rotas estão abertas: escolhe o território por onde queres começar. Cada missão concluída aproxima-te do desbloqueio do PROJECT 21.</p>
+ </section>
+ <div class="mission-briefing"><div class="briefing-icon">📡</div><div><div class="tag">TRANSMISSÃO RECEBIDA · UNIDADE 21</div><p><b>Agente, a tua primeira decisão começa agora.</b> A rede de informação está comprometida, os recursos são escassos e o ambiente está sob pressão. Precisamos de pessoas capazes de analisar situações, avaliar alternativas e agir com responsabilidade. Não procuramos respostas decoradas: procuramos decisões fundamentadas. Explora, aprende com o feedback e transforma cada desafio numa competência.</p></div></div>
+ <div class="map">
+  <article class="zone digital"><div class="icon">🛰️</div><small>TERRITÓRIO 01</small><h3>CIDADE DIGITAL</h3><p>Combate à desinformação e protege a tua identidade digital.</p><div class="mission-list" id="digitalMissions"></div></article>
+  <article class="zone finance"><div class="icon">🏙️</div><small>TERRITÓRIO 02</small><h3>BAIRRO FINANCEIRO</h3><p>Recupera o controlo dos teus recursos e toma decisões financeiras conscientes.</p><div class="mission-list" id="financeMissions"></div></article>
+  <article class="zone eco"><div class="icon">🌿</div><small>TERRITÓRIO 03</small><h3>MUNDO ECOLÓGICO</h3><p>Encontra soluções para reduzir o impacto ambiental da comunidade.</p><div class="mission-list" id="ecoMissions"></div></article>
+ </div>
+ <div class="player-panel">
+  <section class="player-card">
+   <div class="player-top"><div class="avatar">🧑‍🚀</div><div><div class="tag">PERFIL DO AGENTE</div><h3>Agente 21</h3><p>Explorador em formação · Unidade 21</p></div></div>
+   <div class="statline"><span>Progresso da campanha</span><b id="profileProgress">0%</b></div>
+   <div class="progress-wrap"><div class="progress" id="profileBar"></div></div>
+   <div class="statline"><span>Missões concluídas</span><b id="profileMissions">0 / 6</b></div>
+  </section>
+  <section class="inventory-card">
+   <div class="tag">INVENTÁRIO</div><h3>Distintivos conquistados</h3><p>As tuas conquistas ficam registadas durante a jornada.</p>
+   <div class="inventory" id="badgeInventory"><span class="empty-badge">Ainda não tens distintivos.</span></div>
+  </section>
+ </div>
+ <div class="map-tip">🧭 <b>Dica de exploração:</b> escolhe a ordem dos territórios. Em cada missão, lê o cenário, toma uma decisão e consulta o feedback. Para concluir uma missão, precisas de pelo menos 2 respostas corretas em 3.</div>
+ <div class="panel" style="margin-top:18px"><div class="mission-head"><div><div class="tag">OBJETIVO GLOBAL</div><h2>PROJECT 21 — A ÚLTIMA MISSÃO</h2><p class="note">Uma avaliação integradora das três áreas de aprendizagem. Fica disponível depois de concluíres as seis missões territoriais.</p></div><div style="font-size:2.5rem">🏆</div></div><button class="btn" id="finalButton" onclick="startFinal()" disabled>MISSÃO BLOQUEADA</button></div>
+</section>
+<section id="screen" class="hidden"></section>
+<footer>
+      <strong>OPEN WORLD — MISSÃO 21</strong> · Recurso educativo gamificado concebido por André Cardoso (2026).<br>
+      O progresso é guardado neste dispositivo/navegador. Podes repetir as missões para consolidar a aprendizagem.<br>
+      <span class="license">Conteúdos originais disponibilizados sob licença Creative Commons Atribuição–NãoComercial–CompartilhaIgual 4.0 Internacional (CC BY-NC-SA 4.0).</span>
+      <br><a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pt" target="_blank" rel="noopener">Consultar os termos da licença</a>
+    </footer>
+</div>
+<script>
+const missions = [
+{id:"m1",zone:"digital",code:"01",title:"ALERTA FALSO",subtitle:"O alerta viral",story:"A central de comunicações detetou uma publicação que está a ser partilhada rapidamente. Antes de a divulgar, tens de verificar se merece confiança.",qs:[
+{q:"Recebes uma notícia alarmante, mas sem autor identificado nem ligação para fontes. Qual é a atitude mais adequada?",a:["Partilhá-la rapidamente para alertar os amigos.","Verificar a informação noutras fontes credíveis antes de a partilhar.","Confiar nela se tiver muitas partilhas."],c:1,f:"A verificação cruzada em fontes credíveis ajuda a avaliar a fiabilidade da informação. Popularidade e urgência não comprovam a veracidade."},
+{q:"Qual destes sinais justifica uma verificação adicional de uma notícia?",a:["A notícia identifica o autor e apresenta fontes consultáveis.","A notícia distingue factos de opiniões.","O título usa linguagem exagerada e promete revelar algo que querem esconder."],c:2,f:"Títulos sensacionalistas podem procurar provocar uma reação emocional e incentivar a partilha. É importante consultar o conteúdo e as fontes."},
+{q:"Encontras a mesma informação confirmada por várias fontes independentes e credíveis. O que podes concluir?",a:["A confirmação independente aumenta a confiança, embora seja importante avaliar a qualidade das fontes.","A informação é automaticamente verdadeira em qualquer circunstância.","Já não é necessário ler o conteúdo."],c:0,f:"A confirmação por fontes independentes reforça a credibilidade, mas a análise da origem, da data e do contexto continua a ser importante."}]},
+{id:"m2",zone:"digital",code:"02",title:"ESCUDO DIGITAL",subtitle:"Defesa da identidade",story:"Foi detetada uma mensagem que imita o serviço bancário de um cidadão. A tua tarefa é reconhecer os sinais de fraude e proteger os dados pessoais.",qs:[
+{q:"Recebes um SMS a pedir que confirmes urgentemente a palavra-passe através de uma ligação. O que deves fazer?",a:["Abrir a ligação para evitar o bloqueio da conta.","Responder com os dados pedidos.","Não abrir a ligação e contactar a entidade através dos canais oficiais."],c:2,f:"Mensagens urgentes que pedem credenciais podem ser tentativas de phishing. Usa os canais oficiais, digitando o endereço conhecido ou recorrendo à aplicação legítima."},
+{q:"Qual é a prática mais segura para proteger contas importantes?",a:["Usar a mesma palavra-passe em todos os serviços.","Usar palavras-passe fortes e diferentes e ativar autenticação multifator quando disponível.","Partilhar a palavra-passe com alguém de confiança."],c:1,f:"Palavras-passe únicas reduzem o impacto de uma eventual fuga de dados. A autenticação multifator acrescenta uma camada de proteção."},
+{q:"Uma aplicação pede acesso aos contactos, localização e microfone, embora essas funções não pareçam necessárias. O que deves fazer?",a:["Conceder todas as permissões para a aplicação funcionar melhor.","Avaliar se as permissões são necessárias e limitar o acesso ao indispensável.","Aceitar porque todas as aplicações pedem os mesmos dados."],c:1,f:"O princípio da minimização de dados recomenda limitar a recolha e o acesso ao que é necessário para a finalidade da aplicação."}]},
+{id:"m3",zone:"finance",code:"03",title:"CRISE ORÇAMENTAL",subtitle:"O orçamento mensal",story:"A cidade precisa de reorganizar as finanças. A Alex recebe 1 200 € por mês e tem de planear as despesas sem comprometer as necessidades essenciais.",qs:[
+{q:"A Alex recebe 1 200 €. As despesas essenciais são 750 € e outras despesas planeadas são 250 €. Quanto resta antes de poupanças ou imprevistos?",a:["150 €","200 €","250 €"],c:1,f:"1 200 € − 750 € − 250 € = 200 €. Conhecer o saldo permite decidir quanto pode ser poupado ou reservado para imprevistos."},
+{q:"Qual é a melhor razão para registar receitas e despesas ao longo do mês?",a:["Permite perceber para onde vai o dinheiro e ajustar decisões.","Garante que o rendimento aumenta automaticamente.","Elimina a necessidade de planear despesas."],c:0,f:"O registo ajuda a identificar padrões, comparar despesas com o orçamento e tomar decisões informadas."},
+{q:"A Alex quer comprar um equipamento não essencial, mas ainda não reservou dinheiro para uma despesa médica previsível. Qual é a decisão mais prudente?",a:["Comprar já, recorrendo a crédito sem comparar condições.","Ignorar a despesa previsível.","Rever o orçamento e priorizar a reserva para a despesa previsível."],c:2,f:"Priorizar despesas necessárias e prever encargos ajuda a reduzir o risco de desequilíbrio financeiro. As compras não essenciais podem ser adiadas."}]},
+{id:"m4",zone:"finance",code:"04",title:"ESCOLHAS INTELIGENTES",subtitle:"Consumo e imprevistos",story:"Um imprevisto surgiu no distrito: a bicicleta de transporte da Alex precisa de reparação. Tens de comparar opções e evitar decisões precipitadas.",qs:[
+{q:"Uma compra custa 600 €. A loja A permite pagar 600 € de imediato. A loja B anuncia 12 prestações de 55 €. Qual é o custo total da opção B?",a:["605 €","660 €","720 €"],c:1,f:"12 × 55 € = 660 €. Comparar o custo total, e não apenas o valor da prestação, permite avaliar melhor a opção."},
+{q:"Antes de contratar um crédito, o que é especialmente importante comparar?",a:["Apenas o valor da prestação mensal.","A cor do cartão da instituição.","O custo total, taxas, comissões, prazo e condições do contrato."],c:2,f:"A prestação isolada não mostra o custo completo. É necessário analisar encargos, taxas, prazo e condições contratuais."},
+{q:"Qual destas opções representa consumo mais consciente?",a:["Comprar por impulso porque existe uma promoção temporária.","Avaliar a necessidade, comparar alternativas e considerar durabilidade e reparação.","Escolher sempre o produto mais barato, independentemente da qualidade."],c:1,f:"O consumo consciente considera a necessidade, o custo ao longo do tempo, a durabilidade e alternativas como reparar ou reutilizar."}]},
+{id:"m5",zone:"eco",code:"05",title:"SALVA O PLANETA",subtitle:"Recursos em risco",story:"A Eco World enfrenta um aumento do desperdício. A comunidade pediu à Unidade 21 um plano para reduzir resíduos e utilizar melhor os recursos.",qs:[
+{q:"Qual destas ações está mais alinhada com a prevenção de resíduos?",a:["Comprar produtos descartáveis para todas as utilizações.","Reutilizar recipientes e escolher produtos com menos embalagens.","Separar mais lixo sem alterar hábitos de consumo."],c:1,f:"Prevenir a produção de resíduos, reutilizando e evitando embalagens desnecessárias, é preferível a tratar os resíduos apenas depois de produzidos."},
+{q:"Tens papel, vidro e embalagens usados. Qual é a atitude adequada?",a:["Colocá-los nos contentores de recolha seletiva apropriados, seguindo as regras locais.","Misturá-los todos no lixo indiferenciado.","Deixá-los junto aos contentores."],c:0,f:"A separação correta facilita a recolha seletiva e a valorização dos materiais. Devem ser seguidas as regras do sistema local."},
+{q:"Qual das decisões tende a reduzir o consumo de energia em casa?",a:["Deixar equipamentos ligados em espera permanentemente.","Aquecer ou arrefecer a casa com janelas abertas.","Desligar equipamentos quando não são necessários e melhorar a eficiência energética."],c:2,f:"Evitar consumos desnecessários e optar por equipamentos e práticas eficientes reduz o uso de energia."}]},
+{id:"m6",zone:"eco",code:"06",title:"FUTURO VERDE",subtitle:"Uma comunidade sustentável",story:"A comunidade vai requalificar um bairro. O orçamento é limitado e as decisões devem melhorar a qualidade de vida sem desperdiçar recursos.",qs:[
+{q:"Qual destas medidas contribui simultaneamente para mobilidade sustentável e redução de emissões?",a:["Promover deslocações a pé, de bicicleta e em transportes públicos quando adequados.","Aumentar todas as deslocações individuais de automóvel.","Substituir percursos curtos a pé por viagens de carro."],c:0,f:"A mobilidade ativa e os transportes coletivos, quando adequados, podem reduzir a dependência do automóvel e as emissões por pessoa."},
+{q:"Um espaço verde urbano pode contribuir para a sustentabilidade porque...",a:["Serve apenas para decoração e não tem outras funções.","Pode ajudar a regular a temperatura, favorecer a biodiversidade e proporcionar espaços de convívio.","Impede qualquer tipo de impacto ambiental na cidade."],c:1,f:"Espaços verdes podem contribuir para o conforto térmico, biodiversidade e bem-estar, embora não eliminem todos os impactos ambientais."},
+{q:"Ao escolher um produto, qual é a decisão mais consistente com a economia circular?",a:["Usar uma vez e deitar fora.","Substituir sempre que surge um modelo novo.","Preferir produtos duráveis, reparáveis e reutilizáveis."],c:2,f:"A economia circular procura manter produtos e materiais em utilização durante mais tempo, através de durabilidade, reparação e reutilização."}]}
+];
+const finalQs = [
+{q:"Recebes uma mensagem urgente de uma entidade conhecida a pedir os teus dados bancários. Qual é a primeira decisão segura?",a:["Responder para confirmar a identidade.","Não usar a ligação recebida e confirmar o pedido por um canal oficial.","Partilhar a mensagem para saber se os outros receberam."],c:1,f:"A confirmação através de um canal oficial ajuda a evitar phishing e a exposição de dados pessoais."},
+{q:"Uma publicação viral apresenta uma estatística sem indicar origem. O que deves fazer antes de a usar numa decisão?",a:["Verificar a fonte original, a data e a confirmação independente.","Assumir que é verdadeira pelo número de partilhas.","Usar apenas o título da publicação."],c:0,f:"A avaliação da origem, data e confirmação independente é essencial para interpretar informação de forma crítica."},
+{q:"Tens 900 € disponíveis. As despesas essenciais somam 620 € e as restantes despesas planeadas 180 €. Qual é o saldo?",a:["80 €","100 €","120 €"],c:1,f:"900 € − 620 € − 180 € = 100 €. A opção correta é 100 €."},
+{q:"Uma compra a crédito parece acessível porque a prestação é baixa. Que informação é indispensável analisar?",a:["Apenas a data da primeira prestação.","O custo total do crédito, incluindo taxas e comissões.","Apenas a publicidade da loja."],c:1,f:"O custo total permite comparar propostas e perceber o compromisso financeiro para além da prestação mensal."},
+{q:"A comunidade quer reduzir o desperdício alimentar. Qual é uma medida preventiva eficaz?",a:["Planear refeições e compras, armazenando corretamente os alimentos.","Comprar sempre quantidades maiores do que as necessárias.","Deitar fora alimentos perto do fim do prazo sem verificar a sua segurança e indicação."],c:0,f:"Planear compras e refeições e conservar corretamente os alimentos ajuda a evitar desperdício."},
+{q:"A cidade pretende reduzir o impacto ambiental das deslocações curtas. Qual é uma medida adequada?",a:["Incentivar o uso individual do automóvel em todos os percursos.","Eliminar passeios e ciclovias.","Melhorar condições para caminhar, andar de bicicleta e usar transportes públicos."],c:2,f:"Infraestruturas seguras para mobilidade ativa e transportes públicos podem reduzir a dependência do automóvel."}
+];
+let state = JSON.parse(localStorage.getItem("missao21state")||"{}");
+state.done = state.done || {}; state.badges = state.badges || []; state.xp=state.xp||0; state.credits=state.credits||0; state.final=state.final||null;
+let current=null, qIndex=0, score=0, answered=false, isFinal=false;
+function save(){localStorage.setItem("missao21state",JSON.stringify(state));}
+function updateUI(){
+ document.getElementById("xp").textContent=state.xp;document.getElementById("credits").textContent=state.credits;
+ document.getElementById("level").textContent=1+Math.floor(state.xp/100);
+ let n=missions.filter(m=>state.done[m.id]).length;document.getElementById("completedCount").textContent=n+" / 6 missões concluídas";
+ document.getElementById("mainProgress").style.width=(n/6*100)+"%";
+ document.getElementById("profileProgress").textContent=Math.round(n/6*100)+"%";
+ document.getElementById("profileBar").style.width=(n/6*100)+"%";
+ document.getElementById("profileMissions").textContent=n+" / 6";
+ const badgeNames=["DIGITAL AGENT","FINANCIAL MASTER","ECO GUARDIAN"];
+ const badgeIcons={"DIGITAL AGENT":"🛰️","FINANCIAL MASTER":"💳","ECO GUARDIAN":"🌿"};
+ document.getElementById("badgeInventory").innerHTML=state.badges.length?state.badges.map(b=>`<span class="badge">${badgeIcons[b]||"🏅"} ${b}</span>`).join(""):'<span class="empty-badge">Ainda não tens distintivos.</span>';
+ const groups={digital:"digitalMissions",finance:"financeMissions",eco:"ecoMissions"};
+ Object.entries(groups).forEach(([z,id])=>{document.getElementById(id).innerHTML=missions.filter(m=>m.zone===z).map(m=>`<button class="mission-btn ${state.done[m.id]?'done':''}" onclick="startMission('${m.id}')"><span>${state.done[m.id]?'✓ ':''}${m.code} · ${m.title}</span><span>${state.done[m.id]?'CONCLUÍDA':'INICIAR →'}</span></button>`).join("");});
+ let fb=document.getElementById("finalButton");let unlocked=n===6;fb.disabled=!unlocked;fb.textContent=state.final?"VER RESULTADO FINAL":unlocked?"INICIAR PROJECT 21":"MISSÃO BLOQUEADA · "+(6-n)+" EM FALTA";
+}
+function startMission(id){current=missions.find(m=>m.id===id);isFinal=false;qIndex=0;score=0;showQuestion();}
+function startFinal(){if(missions.some(m=>!state.done[m.id]))return;current={title:"PROJECT 21",subtitle:"A última missão",story:"A cidade precisa de uma decisão integrada. Aplica o que aprendeste sobre informação, finanças e sustentabilidade.",qs:finalQs};isFinal=true;qIndex=0;score=0;showQuestion();}
+function showQuestion(){
+ document.getElementById("home").classList.add("hidden");let s=document.getElementById("screen");s.classList.remove("hidden");
+ let total=current.qs.length;
+ s.innerHTML=`<div class="panel"><div class="mission-head"><div><div class="tag">${isFinal?'MISSÃO FINAL · UNIDADE 21':'MISSÃO · '+current.code}</div><h2>${current.title}</h2><div class="note">${current.subtitle}</div></div><div class="pill">Pergunta ${qIndex+1} / ${total}</div></div><div class="progress-wrap"><div class="progress" style="width:${qIndex/total*100}%"></div></div><div class="story">${current.story}</div><div class="question">${current.qs[qIndex].q}</div><div class="options" id="options">${current.qs[qIndex].a.map((a,i)=>`<button class="option" onclick="answer(${i})">${String.fromCharCode(65+i)}. ${a}</button>`).join("")}</div><div id="feedback"></div><div class="actions"><button class="btn secondary" onclick="backHome()">SAIR PARA O MAPA</button><button class="btn hidden" id="nextBtn" onclick="nextQuestion()">CONTINUAR →</button></div></div>`;
+ answered=false;
+}
+function answer(i){
+ if(answered)return;answered=true;let q=current.qs[qIndex],good=i===q.c;if(good)score++;
+ [...document.querySelectorAll(".option")].forEach((b,j)=>{b.disabled=true;if(j===q.c)b.classList.add("correct");else if(j===i)b.classList.add("wrong");});
+ let fb=document.getElementById("feedback");fb.className="feedback "+(good?"good":"bad");fb.textContent=(good?"✓ Boa decisão. ":"✕ Ainda não. ")+q.f;
+ document.getElementById("nextBtn").classList.remove("hidden");document.getElementById("nextBtn").textContent=qIndex===current.qs.length-1?"VER RESULTADO":"PRÓXIMA PERGUNTA →";
+}
+function nextQuestion(){if(!answered)return;if(qIndex<current.qs.length-1){qIndex++;showQuestion();}else finish();}
+function finish(){
+ let total=current.qs.length,percent=Math.round(score/total*100),id=current.id;
+ let reward=score*10;
+ if(!isFinal){
+  let first=!state.done[id];
+  let passed=percent>=67;
+  if(first && passed){state.done[id]=true;state.xp+=score*10;state.credits+=score*5;}
+  let zone= current.zone, all=missions.filter(m=>m.zone===zone).every(m=>state.done[m.id]);
+  let badge={digital:"DIGITAL AGENT",finance:"FINANCIAL MASTER",eco:"ECO GUARDIAN"}[zone];
+  if(all&&!state.badges.includes(badge))state.badges.push(badge);
+  save();updateUI();
+  document.getElementById("screen").innerHTML=`<div class="panel final-score"><div class="tag">RELATÓRIO DE MISSÃO</div><h2>${current.title}</h2><div class="big">${score}/${total}</div><p>${percent}% de respostas corretas</p><div class="result-grid"><div class="result"><b>+${first?score*10:0}</b>XP ${first?'conquistados':'(já atribuídos)'}</div><div class="result"><b>+${first?score*5:0}</b>créditos</div><div class="result"><b>${all?'✓':'…'}</b>${all?'Território concluído':'Continua a explorar'}</div></div><p>${passed?(first?'Missão concluída! Recompensas adicionadas ao teu perfil.':'Já tinhas concluído esta missão. Podes repetir para praticar.'):'Missão ainda não concluída. Precisas de pelo menos 2 respostas corretas em 3. Revê o feedback e tenta novamente.'}</p>${all?`<span class="badge">🏅 ${badge}</span>`:''}<div class="actions" style="justify-content:center"><button class="btn" onclick="backHome()">REGRESSAR AO MAPA</button><button class="btn secondary" onclick="startMission('${id}')">TENTAR NOVAMENTE</button></div></div>`;
+ }else{
+  state.final={score,total,percent,rank:percent>=90?"MESTRE DO CONHECIMENTO":percent>=70?"ESPECIALISTA":percent>=50?"EXPLORADOR":"RECRUTA"};save();
+  document.getElementById("screen").innerHTML=`<div class="panel final-score"><div class="tag">UNIDADE 21 · RELATÓRIO FINAL</div><h2>PROJECT 21 CONCLUÍDO</h2><div class="big">${percent}%</div><p>${score} respostas corretas em ${total}</p><h2 style="color:var(--gold)">${state.final.rank}</h2><p>Concluíste o percurso de aprendizagem. Consulta os teus resultados e identifica as competências que podes continuar a desenvolver.</p><div class="result-grid"><div class="result"><b>${state.badges.includes('DIGITAL AGENT')?'✓':'—'}</b>Literacia digital</div><div class="result"><b>${state.badges.includes('FINANCIAL MASTER')?'✓':'—'}</b>Literacia financeira</div><div class="result"><b>${state.badges.includes('ECO GUARDIAN')?'✓':'—'}</b>Sustentabilidade</div></div><p class="note">A classificação final corresponde ao desempenho nesta missão integradora. Os distintivos assinalam a conclusão das missões de cada território.</p><div class="actions" style="justify-content:center"><button class="btn" onclick="backHome()">VOLTAR AO MUNDO</button><button class="btn secondary" onclick="startFinal()">REPETIR A MISSÃO FINAL</button></div></div>`;
+ }
+}
+function backHome(){document.getElementById("screen").classList.add("hidden");document.getElementById("home").classList.remove("hidden");updateUI();window.scrollTo({top:0,behavior:"smooth"});}
+updateUI();
+</script>
+</body>
+</html>
